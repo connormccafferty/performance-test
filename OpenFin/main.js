@@ -89,10 +89,10 @@ async function initializePlatform() {
         console.log('Checking OpenFin API availability...');
         
         // Wait for OpenFin API to be ready
-        if (typeof fin === 'undefined') {
-            console.error('OpenFin API not available');
-            return;
-        }
+        // if (typeof fin === 'undefined') {
+        //     console.error('OpenFin API not available');
+        //     return;
+        // }
 
         console.log('OpenFin API is available');
         console.log('Platform UUID:', fin.me.uuid);
@@ -330,20 +330,23 @@ async function cleanup() {
     });
     testState.windows = new Map();
 }
-
-fin.Platform.getCurrentSync().on('platform-api-ready', () => {
-    console.log('Platform API ready');
-});
-
-// Log OpenFin version info
-fin.System.getVersion().then(version => {
-    console.log('OpenFin Runtime Version:', version);
-});
-
-// Start initialization when the DOM is ready
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initializePlatform);
-}
-else {
+const init = () => {
+    
+    fin.Platform.getCurrentSync().on('platform-api-ready', () => {
+        console.log('Platform API ready');
+    });
+    
+    // Log OpenFin version info
+    fin.System.getVersion().then(version => {
+        console.log('OpenFin Runtime Version:', version);
+    });
+    
     initializePlatform();
+
+}
+
+if ('fin' in window && window.fin !== null && typeof window.fin === 'object') {
+    init()
+} else {
+    window.addEventListener('finReady', init);
 }

@@ -14,8 +14,8 @@
     "vite-plugin-node-polyfills": "^0.22.0"
   },
   "dependencies": {
-    "@openfin/workspace": "22.3.29",
-    "@openfin/workspace-platform": "22.3.29",
+    "@openfin/workspace": "22.3.31",
+    "@openfin/workspace-platform": "22.3.31",
     "exceljs": "^4.4.0"
   }
 }

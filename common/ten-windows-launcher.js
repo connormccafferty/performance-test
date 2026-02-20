@@ -386,10 +386,8 @@ async function onDownloadPerformanceData() {
     }
 }
 
-// Start initialization when the DOM is ready
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-}
-else {
-    init();
+if ('fin' in window && window.fin !== null && typeof window.fin === 'object') {
+    init()
+} else {
+    window.addEventListener('finReady', init);
 }
